@@ -144,7 +144,11 @@ class App(ctk.CTk):
     def save_image(self):
         path = self.system_save_picker(self.source_path.stem + "_nexa.png")
         if path:
-            path = str(self.next_available_path(Path(path)))
+            path = Path(path)
+            if not path.suffix:
+                # zenity and kdialog do not add a default extension like Tk does.
+                path = path.with_name(path.name + ".png")
+            path = str(self.next_available_path(path))
             if Path(path).resolve() == self.source_path.resolve():
                 self.show_error("Farklı dosya seçin", "Orijinal görselin üzerine kaydedemezsiniz.")
                 return
